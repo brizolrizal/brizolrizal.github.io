@@ -2,7 +2,6 @@
 layout: default
 ---
 
-
 <label for="post-search">Search posts</label>
 <input id="post-search" type="search" placeholder="Search…">
 
@@ -14,8 +13,12 @@ layout: default
           <img src="{{ post.image | relative_url }}" alt="">
         </a>
       {% endif %}
+
       <div class="post-card-content">
         <span class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</span>
+        <h2>
+          <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
         <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
       </div>
     </li>

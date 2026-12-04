@@ -46,3 +46,39 @@ a:hover { color: #fff; }
 
 .post-link { color: #f1eee8; }
 .post-meta { color: #aaa; }
+.post-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.post-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.post-card:hover img {
+  transform: scale(1.03);
+}
+
+.post-card-content {
+  padding: 1.25rem;
+}
+
+#post-search {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.8rem 1rem;
+  margin: 0.5rem 0 2rem;
+  color: #f1eee8;
+  background: #131516;
+  border: 1px solid #444;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.post-card[hidden] {
+  display: none;
+}

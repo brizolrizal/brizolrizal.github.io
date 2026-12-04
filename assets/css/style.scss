@@ -3,25 +3,52 @@
 @import "jekyll-theme-primer";
 
 body {
-  background: #0b0c0d;
-  color: #e7e4df;
+  min-height: 100vh;
+  color: white;
+  font-family: "Times New Roman", Times, serif;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.4)),
+    url("/assets/images/sunset.jpg") center / cover fixed no-repeat;
 }
 
-a { color: #d5b777; }
-a:hover { color: #fff; }
-
-.site-header,
-.site-footer {
-  border: 0;
-  border-bottom: 1px solid #2a2b2d;
+body * {
+  font-family: "Times New Roman", Times, serif;
 }
 
-.site-title,
-.site-nav .page-link {
-  color: #f5f3ef;
+.markdown-body {
+  color: white;
+  background: transparent;
 }
 
-.wrapper { max-width: 1100px; }
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  color: white;
+  border-bottom: none !important;
+}
+
+.markdown-body h1:first-child {
+  text-align: center;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.markdown-body h1:first-child a,
+a,
+.post-link {
+  color: white;
+  text-decoration: none !important;
+}
+
+a:hover,
+.post-link:hover {
+  color: #f2d9ad;
+  text-decoration: none !important;
+}
+
+.markdown-body hr {
+  display: none;
+}
 
 .post-list {
   display: grid;
@@ -31,24 +58,19 @@ a:hover { color: #fff; }
   list-style: none;
 }
 
-.post-list > li {
-  padding: 1.5rem;
-  border: 1px solid #2a2b2d;
-  border-radius: 6px;
-  background: #131516;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.post-list > li:hover {
-  transform: translateY(-4px);
-  border-color: #8f784b;
-}
-
-.post-link { color: #f1eee8; }
-.post-meta { color: #aaa; }
 .post-card {
   padding: 0;
   overflow: hidden;
+  color: white;
+  background: rgba(10, 10, 10, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  backdrop-filter: blur(3px);
+  transition: transform 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
 }
 
 .post-card img {
@@ -56,11 +78,6 @@ a:hover { color: #fff; }
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.post-card:hover img {
-  transform: scale(1.03);
 }
 
 .post-card-content {
@@ -72,13 +89,19 @@ a:hover { color: #fff; }
   max-width: 500px;
   padding: 0.8rem 1rem;
   margin: 0.5rem 0 2rem;
-  color: #f1eee8;
-  background: #131516;
-  border: 1px solid #444;
+  color: white;
+  background: rgba(10, 10, 10, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 6px;
   font: inherit;
 }
 
 .post-card[hidden] {
   display: none;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
 }

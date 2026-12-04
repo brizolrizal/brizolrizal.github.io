@@ -51,14 +51,18 @@ a:hover,
 }
 
 .post-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  margin-left: 0;
+  display: block;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0;
   list-style: none;
 }
 
 .post-card {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: 280px;
+  margin: 0 auto 2rem;
   padding: 0;
   overflow: hidden;
   color: white;
@@ -73,14 +77,21 @@ a:hover,
   transform: translateY(-4px);
 }
 
+.post-card > a {
+  display: block;
+  min-height: 280px;
+}
+
 .post-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  min-height: 280px;
   object-fit: cover;
 }
 
 .post-card-content {
+  align-self: center;
   padding: 1.25rem;
 }
 
@@ -106,15 +117,14 @@ a:hover,
   }
 }
 
-.post-list {
-  display: block;
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0;
-  list-style: none;
-}
+@media (max-width: 600px) {
+  .post-card {
+    grid-template-columns: 1fr;
+  }
 
-.post-card {
-  width: 100%;
-  margin: 0 auto 2rem;
+  .post-card > a,
+  .post-card img {
+    height: 200px;
+    min-height: 200px;
+  }
 }

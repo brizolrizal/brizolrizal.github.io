@@ -1,0 +1,48 @@
+---
+---
+@import "minima";
+
+body {
+  background: #0b0c0d;
+  color: #e7e4df;
+}
+
+a { color: #d5b777; }
+a:hover { color: #fff; }
+
+.site-header,
+.site-footer {
+  border: 0;
+  border-bottom: 1px solid #2a2b2d;
+}
+
+.site-title,
+.site-nav .page-link {
+  color: #f5f3ef;
+}
+
+.wrapper { max-width: 1100px; }
+
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-left: 0;
+  list-style: none;
+}
+
+.post-list > li {
+  padding: 1.5rem;
+  border: 1px solid #2a2b2d;
+  border-radius: 6px;
+  background: #131516;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.post-list > li:hover {
+  transform: translateY(-4px);
+  border-color: #8f784b;
+}
+
+.post-link { color: #f1eee8; }
+.post-meta { color: #aaa; }

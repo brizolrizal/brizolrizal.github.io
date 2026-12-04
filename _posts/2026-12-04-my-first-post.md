@@ -1,4 +1,5 @@
 ---
+image: /assets/images/ocean.jpg
 layout: post
 title: "My First Post"
 date: 2026-12-04

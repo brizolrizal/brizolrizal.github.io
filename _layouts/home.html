@@ -1,0 +1,37 @@
+---
+layout: default
+---
+
+<h1>Stories</h1>
+
+<label for="post-search">Search posts</label>
+<input id="post-search" type="search" placeholder="Search…">
+
+<ul class="post-list" id="post-list">
+  {% for post in site.posts %}
+    <li class="post-card">
+      {% if post.image %}
+        <a href="{{ post.url | relative_url }}">
+          <img src="{{ post.image | relative_url }}" alt="">
+        </a>
+      {% endif %}
+      <div class="post-card-content">
+        <span class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</span>
+        <h2><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+
+<script>
+  const search = document.querySelector("#post-search");
+  const cards = document.querySelectorAll(".post-card");
+
+  search.addEventListener("input", () => {
+    const query = search.value.toLowerCase();
+    cards.forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(query);
+    });
+  });
+</script>
